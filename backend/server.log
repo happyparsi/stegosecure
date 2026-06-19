@@ -1,0 +1,21 @@
+INFO:     Started server process [31544]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64613 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64616 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64620 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64626 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64100 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50165 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64487 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57729 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60063 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64955 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49290 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:49290 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:49290 - "GET /favicon.ico HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49758 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49758 - "GET /redoc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49758 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49758 - "GET /openapi.json HTTP/1.1" 200 OK

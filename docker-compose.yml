@@ -1,0 +1,136 @@
+version: '3.8'
+
+services:
+  # Nginx reverse proxy
+  nginx:
+    image: nginx:1.25-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - api
+    networks:
+      - stegosecure_net
+
+  # FastAPI API service
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://stegosecure:stegosecure@postgres:5432/stegosecure
+      - REDIS_URL=redis://redis:6379/0
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - JWT_PUBLIC_KEY=${JWT_PUBLIC_KEY}
+      - JWT_EXPIRE_MINUTES=15
+      - REFRESH_EXPIRE_DAYS=7
+      - MAX_UPLOAD_MB=50
+      - CELERY_CONCURRENCY=4
+      - ENVIRONMENT=local
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+    depends_on:
+      - postgres
+      - redis
+      - minio
+    networks:
+      - stegosecure_net
+
+  # Celery worker
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: celery -A app.core.celery_app worker --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql://stegosecure:stegosecure@postgres:5432/stegosecure
+      - REDIS_URL=redis://redis:6379/0
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - JWT_PUBLIC_KEY=${JWT_PUBLIC_KEY}
+      - JWT_EXPIRE_MINUTES=15
+      - REFRESH_EXPIRE_DAYS=7
+      - MAX_UPLOAD_MB=50
+      - CELERY_CONCURRENCY=4
+      - ENVIRONMENT=local
+    volumes:
+      - ./backend:/app
+      - ./uploads:/app/uploads
+    depends_on:
+      - postgres
+      - redis
+      - minio
+      - api
+    networks:
+      - stegosecure_net
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=stegosecure
+      - POSTGRES_USER=stegosecure
+      - POSTGRES_PASSWORD=stegosecure
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - stegosecure_net
+
+  # Redis for Celery broker and token blacklist
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    networks:
+      - stegosecure_net
+
+  # MinIO object storage
+  minio:
+    image: minio/minio:RELEASE.2024
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    volumes:
+      - minio_data:/data
+    networks:
+      - stegosecure_net
+
+  # Flower for Celery monitoring (optional)
+  flower:
+    image: mher/flower
+    ports:
+      - "5555:5555"
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=db+postgresql://stegosecure:stegosecure@postgres:5432/stegosecure
+    depends_on:
+      - redis
+      - postgres
+    networks:
+      - stegosecure_net
+
+networks:
+  stegosecure_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  minio_data:
+  uploads:

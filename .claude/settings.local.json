@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(antiword *)",
+      "Bash(unzip *)",
+      "Bash(xmlstarlet sel *)",
+      "Bash(python *)",
+      "Bash(openssl rsa *)",
+      "Bash(pip install *)",
+      "Bash(timeout 30 bash *)",
+      "Bash(alembic upgrade *)",
+      "Bash(pip list *)",
+      "Bash(pip show *)",
+      "Bash(python-dateutil)",
+      "Bash(echo \"[alembic]\\\\n# path to migration scripts\\\\nscript_location = alembic\\\\n\\\\n# template used to generate migration files\\\\n# file_template = %%\\(rev\\)s_%%\\(slug\\)s\\\\n\\\\n# sys.path path, will be prepended to sys.path if present.\\\\n# defaults to the current working directory.\\\\nprepend_sys_path = .\\\\n\\\\n# timezone to use when rendering the date within the migration file\\\\n# as well as the filename.\\\\n# If specified, requires the python-dateutil library that can be\\\\n# installed by adding `python-dateutil` to requirements.txt\\\\n# timezone = \\\\n\\\\n# max length of characters to apply to the\\\\n# \\\\\"cipher\\\\\" function of stamp command\\\\n# max_file_length = 64\\\\n\\\\n# version loc separator\\\\n# version_path_source = \\\\n# version_path_separator = \\\\n\\\\n# output log configuration\\\\n[loggers]\\\\nkeys = root,sqlalchemy,alembic\\\\n\\\\n[handlers]\\\\nkeys = console\\\\n\\\\n[formatters]\\\\nkeys = generic\\\\n\\\\n[logger_root]\\\\nlevel = WARN\\\\nhandlers = console\\\\nqualname = \\\\n\\\\n[logger_sqlalchemy]\\\\nlevel = WARN\\\\nhandlers =\\\\nqualname = sqlalchemy.engine\\\\n\\\\n[logger_alembic]\\\\nlevel = INFO\\\\nhandlers =\\\\nqualname = alembic\\\\n\\\\n[handler_console]\\\\nclass = StreamHandler\\\\nargs = \\(sys.stderr,\\)\\\\nlevel = NOTSET\\\\nformatter = generic\\\\n\\\\n[formatter_generic]\\\\nformat = %\\(levelname\\)-5.5s [%\\(name\\)s] %\\(message\\)s\\\\n#datefmt = %H:%M:%S\\\\n\")",
+      "Bash(alembic init *)",
+      "Bash(uvicorn app.main:app *)",
+      "Bash(curl *)",
+      "Bash(timeout 3 bash *)",
+      "Bash(kill 1939 *)",
+      "Bash(kill 338 *)",
+      "Bash(kill 567 *)",
+      "Bash(kill 1098 *)",
+      "Bash(openssl genrsa *)",
+      "Bash(sed -i 's|^JWT_PRIVATE_KEY=.*|JWT_PRIVATE_KEY=__TRACKED_VAR__|' .env)",
+      "Bash(sed -i 's|^JWT_PUBLIC_KEY=.*|JWT_PUBLIC_KEY=__TRACKED_VAR__|' .env)",
+      "Bash(kill 124 *)",
+      "Bash(TOKEN=$\\(.venv/Scripts/python -c \"import json; print\\(json.load\\(open\\('/tmp/login_response.json'\\)\\)['access_token']\\)\"\\))",
+      "Bash(set)"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases
+*.db
+*.sqlite
+stegosecure_dev.db
+
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Node dependency directories
+node_modules/
+npm-debug.log*
+
+# Secret keys
+jwt_private_key.pem
+
+# OS generated files
+.DS_Store
+Thumbs.db
